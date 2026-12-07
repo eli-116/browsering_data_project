@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>
+            Esports Stats Browser
+        </title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+    <!-- heading title of the form-->
+    <h1 class="heading_title">Esports Stats Browser</h1>
+
+    <!-- the card where the current game is shown -->
+    <div class="card">
+        <!-- showing the current game, it shows its fields-->
+        <!--
+        fileds types: 
+        name -> string 
+        developer -> string
+        peak views -> number 
+        prize pool -> number
+        mobile game -> boolean
+        genre -> category
+        -->
+        <form id="itemForm">
+            <label>Name: <input type="text" id="name" readonly></label>
+            <label>Developer: <input type="text" id="developer" readonly></label>
+            <label>Peak Views: <input type="number" id="peakViews" min="0" readonly></label>
+            <label>Prize Pool ($): <input type="number" id="prizePool" min="0" readonly></label>
+            <label>Mobile game: <input type="checkbox" id="isMobile" disabled></label>
+            <label>Genre:
+                <select id="genre" disabled>
+                    <option value="MOBA">MOBA</option>
+                    <option value="Battle Royale">Battle Royale</option>
+                    <option value="Tactical Shooter">Tactical Shooter</option>
+                </select>
+            </label>
+        </form>
+
+
+        <!-- displaying the current game image -->
+        <img id="gameImg" src="" alt="Game Image">
+
+        <!--Navigation buttons (next, prev, goFirst, goLast)-->
+        <div class="buttons">
+            <button type="button" id="goFirst">GoFirst</button>
+            <button type="button" id="prev">Previous</button>
+            <button type="button" id="next">Next</button>
+            <button type="button" id="goLast">GoLast</button>
+        </div>
+        <p id="position">(0/0)</p>
+
+        <div class="tools">
+        <!-- Editing and Deleting. Clicking "Edit: OFF" button to toggle it. 
+        "Save Changes" is hidden until Edit is ON
+        "Delete" removes the current game from the page and the database
+        -->
+            <div class="actions">
+                <button type="button" id="editToggle">Edit: OFF</button>
+                <button type="button" id="saveBtn">Save Changes</button>
+                <button type="button" id="deleteBtn">Delete</button>
+            </div>
+        
+        <!-- Sorting. sorting by name (alphabetical order) 
+        Default order which is by id number
+        -->
+            <div class="sortOp">
+                <button type="button" id="sortName">Sort by Name (A-Z)</button>
+                <button type="button" id="sortDefault">Default Order</button>
+            </div>
+
+        <!-- Searching by number (index position)-->
+            <div class="searchOp">
+                <input type="number" id="searchBox" min="1" placeholder="Item #1">
+                <button type="button" id="search">Search</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- adding new game button-->
+    <div class="addArea">
+        <button type="button" id="openAddBtn">Add New Game</button>
+    </div>
+
+    <!-- adding a new game. this is a second form to fill in the new game fills-->
+    <dialog id="addGame">
+        <h2>Add a New Game</h2>
+        <form id="insertForm">
+            <label>Name: <input type="text" id="new_name" required></label>
+            <label>Developer: <input type="text" id="new_developer" required></label>
+            <label>Peak Views: <input type="number" id="new_peakViews" min="0" required></label>
+            <label>Prize Pool($): <input type="number" id="new_prizePool" min="0" required></label>
+            <label>Mobile game: <input type="checkbox" id="new_isMobile"></label>
+            <label>Genre: 
+                <select id="new_genre">
+                    <option value="MOBA">MOBA</option>
+                    <option value="Battle Royale">Battle Royale</option>
+                    <option value="Tactical Shooter">Tactical Shooter</option>
+                </select>
+            </label>
+            <label>Image: <input type="file" id="new_image" accept="image/*" required></label>
+            <!-- adding the popup buttons-->
+            <div class="dialogButtons">
+                <button type="button" id="cancelAdd">Cancel</button>
+                <button type="submit">Add Game</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="script.js"></script>
+    </body>
+
+</html>
